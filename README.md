@@ -10,7 +10,7 @@ I maintain a ready-made archive:
 You may swap out the following to equivalents within `main.sh`.
 * an instruction reference mirror (default: [https://www.felixcloutier.com/x86/](https://www.felixcloutier.com/x86/))
 * html to markdown converter (default: `html-to-markdown`, [https://pypi.org/project/html-to-markdown/](https://pypi.org/project/html-to-markdown/))
-* markdown to groff (man) converter (default: ts-md2man, [https://github.com/agvxov/ts-md2man/](https://github.com/agvxov/ts-md2man/); alternative: `go-md2man`, [https://pkg.go.dev/github.com/cpuguy83/go-md2man/v2](https://pkg.go.dev/github.com/cpuguy83/go-md2man/v2))
+* markdown to groff (man) converter (default: `ts-md2man`, [https://github.com/agvxov/ts-md2man/](https://github.com/agvxov/ts-md2man/); alternative: `go-md2man`, [https://pkg.go.dev/github.com/cpuguy83/go-md2man/v2](https://pkg.go.dev/github.com/cpuguy83/go-md2man/v2))
 
 ## Alternatives
 [https://github.com/ttmo-O/x86-manpages](https://github.com/ttmo-O/x86-manpages).
