@@ -29,9 +29,9 @@ function do_html2md() {
 function do_md2man() {
     i="$1"
 
-    ${MD2MAN} "$i" > "${i//md/x86}"
+    ${MD2MAN} "$i" > "${i//md/2inst}"
 
-    echo "Generated '${i//md/x86}'."
+    echo "Generated '${i//md/2inst}'."
 }
 
 export -f do_html2md
@@ -46,7 +46,7 @@ else
          "Remove them to force."
 fi
 
-if ! find data -type f -path 'data/*.x86' | read; then
+if ! find data -type f -path 'data/*.2inst' | read; then
     find data -type f -path 'data/*.md' -print0 \
         | parallel --line-buffer -0 do_md2man {}
     # -- Splitting
@@ -57,7 +57,7 @@ if ! find data -type f -path 'data/*.x86' | read; then
     #  the first instruction name becomes the real manpage and the rest soft link to it.
     echo -n "Generating links and renaming... "
     pushd data &> /dev/null
-    for i in *.x86; do
+    for i in *.2inst; do
         if ! grep "%3A" <<< "$i" &> /dev/null; then
             continue
         fi
@@ -65,16 +65,16 @@ if ! find data -type f -path 'data/*.x86' | read; then
         I_BASENAME="$(basename $i)"
         CONCRETE_PAGE_NAME="$(sed 's/\([^%]\)%3A.*/\1/' <<< ${I_BASENAME})"
 
-        mv "$i" "${CONCRETE_PAGE_NAME}.x86"
+        mv "$i" "${CONCRETE_PAGE_NAME}.2inst"
 
         while IFS= read -r INSTRUCTION; do
-            ln --symbolic --relative "${CONCRETE_PAGE_NAME}.x86" "${INSTRUCTION}.x86" &> /dev/null
-        done < <(printf '%s\n' "$I_BASENAME" | sed 's/%3A/\n/g;s/\.x86//' | tail -n +2)
+            ln --symbolic --relative "${CONCRETE_PAGE_NAME}.2inst" "${INSTRUCTION}.2inst" &> /dev/null
+        done < <(printf '%s\n' "$I_BASENAME" | sed 's/%3A/\n/g;s/\.2inst//' | tail -n +2)
     done
     popd &> /dev/null
     echo "Done."
 else
-    echo "Manpage (.x86) files found." \
+    echo "Manpage (.2inst) files found." \
          "Transpilation step will be skipped." \
          "Remove them to force."
 fi
