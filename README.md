@@ -6,6 +6,9 @@ For those who wish not to generate their own pages,
 I maintain a ready-made archive:
 [https://anon.xolatile.top/x86\_and\_amd64\_instruction\_reference\_manpages.tar.gz](https://anon.xolatile.top/x86_and_amd64_instruction_reference_manpages.tar.gz).
 
+Alternatively you could add my overlay to install using emerge:
+[https://bis64wqhh3louusbd45iyj76kmn4rzw5ysawyan5bkxwyzihj67c5lid.onion/anon/agvxov-overlay.git](https://bis64wqhh3louusbd45iyj76kmn4rzw5ysawyan5bkxwyzihj67c5lid.onion/anon/agvxov-overlay.git)
+
 ## Dependencies
 You may swap out the following to equivalents within `main.sh`.
 * an instruction reference mirror (default: [https://www.felixcloutier.com/x86/](https://www.felixcloutier.com/x86/))
